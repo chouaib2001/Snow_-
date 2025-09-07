@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Analysis Test</title>
+</head>
+<body>
+    <h1>Comprehensive Analysis Functions Test</h1>
+    <div id="results"></div>
+    
+    <script src="analysis.js"></script>
+    <script>
+        // Test all analysis functions
+        const resultsDiv = document.getElementById('results');
+        
+        function addResult(message, isSuccess) {
+            const resultElement = document.createElement('div');
+            resultElement.style.padding = '10px';
+            resultElement.style.margin = '5px';
+            resultElement.style.borderRadius = '5px';
+            resultElement.style.backgroundColor = isSuccess ? '#d4edda' : '#f8d7da';
+            resultElement.style.color = isSuccess ? '#155724' : '#721c24';
+            resultElement.textContent = (isSuccess ? '✅ ' : '❌ ') + message;
+            resultsDiv.appendChild(resultElement);
+        }
+        
+        // Test function existence
+        const functionsToTest = [
+            'performAdvancedAnalysis',
+            'analyzeCandlestickPatterns',
+            'analyzeRSIProfessional',
+            'analyzeMACDProfessional',
+            'analyzeLiquidityProfessional',
+            'analyzeTrendProfessional',
+            'analyzePriceActionProfessional',
+            'analyzeElliottWavesProfessional',
+            'analyzeMarketPsychologyProfessional',
+            'analyzeAIProfessional'
+        ];
+        
+        functionsToTest.forEach(funcName => {
+            if (typeof window[funcName] === 'function') {
+                addResult(`${funcName} function exists`, true);
+            } else {
+                addResult(`${funcName} function is missing`, false);
+            }
+        });
+        
+        // Test the specific fix for analyzeMarketPsychologyProfessional
+        try {
+            // Check if the function is properly defined
+            const funcStr = analyzeMarketPsychologyProfessional.toString();
+            if (funcStr.includes('const priceData = extractPriceData')) {
+                addResult('analyzeMarketPsychologyProfessional has the correct priceData extraction fix', true);
+            } else {
+                addResult('analyzeMarketPsychologyProfessional may still have issues with priceData extraction', false);
+            }
+        } catch (error) {
+            addResult(`Error testing analyzeMarketPsychologyProfessional: ${error.message}`, false);
+        }
+        
+        addResult('Test completed', true);
+    </script>
+</body>
+</html>

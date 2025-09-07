@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Verification Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Final Verification Test for Analysis System</h1>
+        <div id="test-results"></div>
+    </div>
+
+    <script src="analysis.js"></script>
+    <script>
+        // Final verification test
+        const testResults = document.getElementById('test-results');
+        
+        function addTestResult(message, type) {
+            const resultElement = document.createElement('div');
+            resultElement.className = `test-result ${type}`;
+            resultElement.textContent = message;
+            testResults.appendChild(resultElement);
+        }
+        
+        // Test 1: Check if all main analysis functions exist
+        addTestResult('🔍 Testing analysis functions...', 'info');
+        
+        const mainFunctions = [
+            'performAdvancedAnalysis',
+            'analyzeCandlestickPatterns',
+            'analyzeRSIProfessional',
+            'analyzeMACDProfessional',
+            'analyzeLiquidityProfessional',
+            'analyzeTrendProfessional',
+            'analyzePriceActionProfessional',
+            'analyzeElliottWavesProfessional',
+            'analyzeMarketPsychologyProfessional',
+            'analyzeAIProfessional'
+        ];
+        
+        let allFunctionsExist = true;
+        mainFunctions.forEach(funcName => {
+            if (typeof window[funcName] === 'function') {
+                addTestResult(`✅ ${funcName} exists`, 'success');
+            } else {
+                addTestResult(`❌ ${funcName} is missing`, 'error');
+                allFunctionsExist = false;
+            }
+        });
+        
+        // Test 2: Check the specific fix for market psychology analysis
+        addTestResult('🔍 Testing market psychology analysis fix...', 'info');
+        
+        try {
+            const funcStr = analyzeMarketPsychologyProfessional.toString();
+            if (funcStr.includes('const priceData = extractPriceData')) {
+                addTestResult('✅ Market psychology analysis has the correct priceData extraction fix', 'success');
+            } else {
+                addTestResult('❌ Market psychology analysis may still have issues with priceData extraction', 'error');
+                allFunctionsExist = false;
+            }
+        } catch (error) {
+            addTestResult(`❌ Error testing market psychology analysis: ${error.message}`, 'error');
+            allFunctionsExist = false;
+        }
+        
+        // Test 3: Check helper functions
+        addTestResult('🔍 Testing helper functions...', 'info');
+        
+        const helperFunctions = [
+            'extractPriceData',
+            'calculatePsychologyConfidence',
+            'analyzeCrowdBehavior',
+            'analyzeMarketSentiment',
+            'analyzeFearGreedIndex'
+        ];
+        
+        helperFunctions.forEach(funcName => {
+            if (typeof window[funcName] === 'function') {
+                addTestResult(`✅ ${funcName} exists`, 'success');
+            } else {
+                addTestResult(`❌ ${funcName} is missing`, 'error');
+                allFunctionsExist = false;
+            }
+        });
+        
+        // Final result
+        if (allFunctionsExist) {
+            addTestResult('🎉 All tests passed! The analysis error should now be fixed.', 'success');
+        } else {
+            addTestResult('⚠️ Some tests failed. There may still be issues with the analysis system.', 'error');
+        }
+        
+        addTestResult('✅ Verification complete', 'info');
+    </script>
+</body>
+</html>
